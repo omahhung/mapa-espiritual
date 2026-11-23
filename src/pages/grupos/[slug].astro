@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { slugTag } from '../../lib/tags';
+import { slugProvincia } from '../../lib/provincias';
+
+export async function getStaticPaths() {
+  const grupos = await getCollection('grupos');
+  return grupos.map((grupo) => ({ params: { slug: grupo.id }, props: { grupo } }));
+}
+
+const { grupo } = Astro.props;
+const d = grupo.data;
+const { Content } = await render(grupo);
+// Acepta "@usuario", "usuario" o la URL completa del perfil.
+const usuarioInstagram = d.instagram
+  ?.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+  .replace(/^@/, '')
+  .replace(/[/?#].*$/, '');
+---
+<Base title={d.nombre} description={d.descripcion}>
+  <p><a href="/">← Todos los grupos</a></p>
+  <article>
+    {d.imagen && <Image class="portada" src={d.imagen} alt={d.imagenAlt ?? d.nombre} width={1200} />}
+    <h1>{d.nombre}</h1>
+    <p class="lead">{d.descripcion}</p>
+    <dl>
+      <dt>Tradición</dt><dd>{d.tradicion}</dd>
+      <dt>Lugar</dt>
+      <dd>
+        {d.ciudad && `${d.ciudad}, `}
+        {d.provincia.map((p, i) => (
+          <>{i > 0 && ', '}<a href={`/provincias/${slugProvincia(p)}/`}>{p}</a></>
+        ))}
+      </dd>
+      <dt>Modalidad</dt><dd>{d.modalidad}</dd>
+      {d.web && <><dt>Página web</dt><dd><a href={d.web} rel="noopener">{d.web}</a></dd></>}
+      {d.telefono && <><dt>Teléfono</dt><dd><a href={`tel:${d.telefono.replace(/[^\d+]/g, '')}`}>{d.telefono}</a></dd></>}
+      {usuarioInstagram && (
+        <><dt>Instagram</dt><dd><a href={`https://www.instagram.com/${usuarioInstagram}/`} rel="noopener">@{usuarioInstagram}</a></dd></>
+      )}
+    </dl>
+    <div class="tags">
+      {d.tags.map((t) => <a class="tag" href={`/tags/${slugTag(t)}/`}>{t}</a>)}
+    </div>
+    <div class="cuerpo"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  article { max-width: 680px; }
+  .portada { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-top: 0.5rem; }
+  .lead { font-size: 1.1rem; color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+</style>

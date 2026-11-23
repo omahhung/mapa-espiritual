@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GrupoCard from '../../components/GrupoCard.astro';
+import { slugTag } from '../../lib/tags';
+
+export async function getStaticPaths() {
+  const grupos = await getCollection('grupos');
+  const porTag = new Map<string, { nombre: string; grupos: typeof grupos }>();
+  for (const g of grupos) {
+    for (const t of g.data.tags) {
+      const slug = slugTag(t);
+      if (!porTag.has(slug)) porTag.set(slug, { nombre: t, grupos: [] });
+      porTag.get(slug)!.grupos.push(g);
+    }
+  }
+  return [...porTag].map(([tag, info]) => ({ params: { tag }, props: info }));
+}
+
+const { nombre, grupos } = Astro.props;
+---
+<Base title={`Tag: ${nombre}`} description={`Grupos espirituales de Argentina relacionados con ${nombre}.`}>
+  <p><a href="/">← Todos los grupos</a></p>
+  <h1>{nombre}</h1>
+  <p class="muted">{grupos.length} {grupos.length === 1 ? 'grupo' : 'grupos'}</p>
+  <ul class="grid">
+    {grupos.map((g) => <GrupoCard grupo={g} />)}
+  </ul>
+</Base>
+
+<style>
+  .muted { color: var(--muted); }
+</style>

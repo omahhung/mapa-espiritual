@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dde6ea"/>
+      <stop offset="1" stop-color="#f6ecd6"/>
+    </linearGradient>
+    <mask id="luna">
+      <rect width="800" height="450" fill="white"/>
+      <circle cx="418" cy="118" r="52" fill="black"/>
+    </mask>
+  </defs>
+  <rect width="800" height="450" fill="url(#cielo)"/>
+  <!-- media luna y estrella de ocho puntas -->
+  <circle cx="390" cy="130" r="60" fill="#e3c27e" mask="url(#luna)"/>
+  <g transform="translate(470 95)" fill="#e3c27e">
+    <rect x="-14" y="-14" width="28" height="28"/>
+    <rect x="-14" y="-14" width="28" height="28" transform="rotate(45)"/>
+  </g>
+  <!-- arcos -->
+  <path d="M0 450 V300 H80 Q80 230 130 210 Q180 230 180 300 H220 Q220 230 270 210 Q320 230 320 300 H350 Q350 215 400 190 Q450 215 450 300 H480 Q480 230 530 210 Q580 230 580 300 H620 Q620 230 670 210 Q720 230 720 300 H800 V450 Z" fill="#a9c1c4"/>
+  <rect y="400" width="800" height="50" fill="#8daeb2"/>
+</svg>

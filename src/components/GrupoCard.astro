@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { slugTag } from '../lib/tags';
+import { slugProvincia } from '../lib/provincias';
+import { placeholderPara } from '../lib/placeholders';
+
+interface Props {
+  grupo: CollectionEntry<'grupos'>;
+}
+const { grupo } = Astro.props;
+const d = grupo.data;
+const imagen = d.imagen ?? placeholderPara(d.tradicion);
+const alt = d.imagen ? (d.imagenAlt ?? d.nombre) : '';
+const busqueda = [d.nombre, d.descripcion, d.tradicion, ...d.provincia, d.ciudad ?? '', ...d.tags]
+  .join(' ')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[̀-ͯ]/g, '');
+---
+<li class="card" data-tags={d.tags.map(slugTag).join(' ')} data-search={busqueda}>
+  <a href={`/grupos/${grupo.id}/`} class="foto" tabindex="-1" aria-hidden={alt ? undefined : 'true'}>
+    <Image src={imagen} alt={alt} width={640} loading="lazy" />
+  </a>
+  <h2><a href={`/grupos/${grupo.id}/`}>{d.nombre}</a></h2>
+  <p class="meta">
+    {d.tradicion} · {d.ciudad && `${d.ciudad}, `}
+    {d.provincia.map((p, i) => (
+      <>{i > 0 && ', '}<a href={`/provincias/${slugProvincia(p)}/`}>{p}</a></>
+    ))}
+    {' '}· {d.modalidad}
+  </p>
+  <p>{d.descripcion}</p>
+  <div class="tags">
+    {d.tags.map((t) => <a class="tag" href={`/tags/${slugTag(t)}/`}>{t}</a>)}
+  </div>
+</li>
+
+<style>
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 1.2rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .foto { display: block; margin: 0 -1.2rem 0.9rem; aspect-ratio: 16 / 9; background: var(--accent-soft); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  h2 { font-size: 1.2rem; margin: 0 0 0.25rem; }
+  h2 a { color: var(--text); text-decoration: none; }
+  h2 a:hover { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.85rem; margin: 0; }
+  .meta a { color: inherit; }
+  .meta a:hover { color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
+</style>

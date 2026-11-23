@@ -1,0 +1,122 @@
+---
+/**
+ * Listado de grupos con buscador, menú de provincia y filtro por tags.
+ * Lo usan la página principal (todos los grupos) y cada página de provincia.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import GrupoCard from './GrupoCard.astro';
+import { slugTag } from '../lib/tags';
+import { PROVINCIAS, slugProvincia } from '../lib/provincias';
+
+interface Props {
+  grupos: CollectionEntry<'grupos'>[];
+  /** Provincia de la página actual; si no hay, se muestran todas. */
+  provinciaActual?: string;
+}
+const { grupos: sinOrdenar, provinciaActual } = Astro.props;
+
+const grupos = [...sinOrdenar].sort((a, b) => a.data.nombre.localeCompare(b.data.nombre, 'es'));
+const tags = [...new Set(grupos.flatMap((g) => g.data.tags))].sort((a, b) => a.localeCompare(b, 'es'));
+
+// El menú ofrece todas las provincias que tienen al menos un grupo en el sitio.
+const todos = await getCollection('grupos');
+const conGrupos = new Set(todos.flatMap((g) => g.data.provincia));
+const provincias = PROVINCIAS.filter((p) => conGrupos.has(p));
+---
+<div class="filtros">
+  <label class="visually-hidden" for="buscar">Buscar grupos</label>
+  <input id="buscar" type="search" placeholder="Buscar por nombre, tradición, ciudad…" autocomplete="off" />
+
+  <div class="provincia">
+    <label for="provincia">Provincia</label>
+    <select id="provincia">
+      <option value="/" selected={!provinciaActual}>Todas las provincias</option>
+      {provincias.map((p) => (
+        <option value={`/provincias/${slugProvincia(p)}/`} selected={p === provinciaActual}>{p}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="chips" role="group" aria-label="Filtrar por tags">
+    {tags.map((t) => (
+      <button type="button" class="tag chip" data-tag={slugTag(t)} aria-pressed="false">{t}</button>
+    ))}
+  </div>
+  <p class="contador" aria-live="polite"><span id="cantidad">{grupos.length}</span> {grupos.length === 1 ? 'grupo' : 'grupos'}</p>
+</div>
+
+<ul class="grid" id="lista">
+  {grupos.map((g) => <GrupoCard grupo={g} />)}
+</ul>
+<p id="vacio" hidden>No hay grupos que coincidan. Probá con menos filtros.</p>
+
+<script>
+  // Elegir una provincia lleva a su página (o a la principal con "Todas").
+  const menu = document.getElementById('provincia') as HTMLSelectElement;
+  menu.addEventListener('change', () => {
+    window.location.href = menu.value;
+  });
+
+  const input = document.getElementById('buscar') as HTMLInputElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#lista > li')];
+  const cantidad = document.getElementById('cantidad')!;
+  const vacio = document.getElementById('vacio')!;
+  const activos = new Set<string>();
+
+  const normalizar = (s: string) =>
+    s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+
+  function filtrar() {
+    const palabras = normalizar(input.value).split(/\s+/).filter(Boolean);
+    let visibles = 0;
+    for (const card of cards) {
+      const texto = card.dataset.search ?? '';
+      const tags = (card.dataset.tags ?? '').split(' ');
+      const ok =
+        palabras.every((p) => texto.includes(p)) &&
+        [...activos].every((t) => tags.includes(t));
+      card.hidden = !ok;
+      if (ok) visibles++;
+    }
+    cantidad.textContent = String(visibles);
+    vacio.hidden = visibles > 0;
+  }
+
+  input.addEventListener('input', filtrar);
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      const tag = chip.dataset.tag!;
+      if (activos.has(tag)) activos.delete(tag);
+      else activos.add(tag);
+      chip.setAttribute('aria-pressed', String(activos.has(tag)));
+      filtrar();
+    });
+  }
+</script>
+
+<style>
+  .filtros { margin-bottom: 1.5rem; }
+  input[type='search'],
+  select {
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+  }
+  input[type='search'] { width: 100%; padding: 0.7rem 1rem; }
+  input[type='search']:focus,
+  select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .provincia { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; flex-wrap: wrap; }
+  .provincia label { color: var(--muted); font-size: 0.9rem; }
+  select { padding: 0.45rem 0.8rem; max-width: 100%; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .chip { cursor: pointer; font: inherit; font-size: 0.85rem; }
+  .chip[aria-pressed='true'] { background: var(--accent); color: var(--surface); }
+  .contador { color: var(--muted); font-size: 0.85rem; margin: 0.75rem 0 0; }
+  #vacio { text-align: center; color: var(--muted); }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
