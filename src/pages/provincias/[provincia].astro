@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Directorio from '../../components/Directorio.astro';
@@ -20,7 +21,7 @@ const { provincia, grupos } = Astro.props;
   description={`Directorio de grupos espirituales en ${provincia}: meditación, oración, contemplación y caminos hacia lo sagrado.`}
 >
   <section class="intro">
-    <p class="volver"><a href="/">← Todas las provincias</a></p>
+    <p class="volver"><a href={url('/')}>← Todas las provincias</a></p>
     <h1>Grupos espirituales en {provincia}</h1>
   </section>
 

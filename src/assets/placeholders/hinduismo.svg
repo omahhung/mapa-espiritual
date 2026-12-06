@@ -16,13 +16,16 @@
     <circle cx="100" cy="76" r="11"/><circle cx="200" cy="92" r="11"/><circle cx="300" cy="82" r="11"/>
     <circle cx="500" cy="38" r="11"/><circle cx="600" cy="34" r="11"/><circle cx="700" cy="50" r="11"/>
   </g>
-  <!-- llama y brillo -->
-  <circle cx="400" cy="225" r="120" fill="url(#brillo)"/>
-  <path d="M400 150 C430 200 440 240 400 275 C360 240 370 200 400 150 Z" fill="#f0a640"/>
-  <path d="M400 195 C415 225 418 250 400 268 C382 250 385 225 400 195 Z" fill="#fbd27a"/>
-  <!-- diya (lámpara de aceite) -->
-  <path d="M290 285 Q300 355 400 360 Q500 355 510 285 Q470 300 400 300 Q330 300 290 285 Z" fill="#c0703a"/>
-  <path d="M290 285 Q330 300 400 300 Q470 300 510 285" fill="none" stroke="#a65a2c" stroke-width="5"/>
+  <!-- brillo -->
+  <circle cx="400" cy="235" r="165" fill="url(#brillo)"/>
+  <!-- Om -->
+  <g fill="none" stroke="#c0703a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M314 178 C330 152 396 146 398 186 C399 212 376 226 350 228"/>
+    <path d="M350 228 C408 226 442 258 436 300 C430 344 368 356 330 336 C312 326 314 306 332 306"/>
+    <path d="M426 258 C440 220 490 210 508 246 C526 286 500 330 462 334"/>
+    <path d="M414 150 C436 174 484 174 506 150"/>
+  </g>
+  <circle cx="460" cy="122" r="12" fill="#c0703a"/>
   <!-- base -->
   <rect y="370" width="800" height="80" fill="#e6c49a"/>
   <path d="M0 370 H800" stroke="#d4a978" stroke-width="4"/>

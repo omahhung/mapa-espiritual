@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /**
  * Listado de grupos con buscador, menú de provincia y filtro por tags.
  * Lo usan la página principal (todos los grupos) y cada página de provincia.
@@ -30,9 +31,9 @@ const provincias = PROVINCIAS.filter((p) => conGrupos.has(p));
   <div class="provincia">
     <label for="provincia">Provincia</label>
     <select id="provincia">
-      <option value="/" selected={!provinciaActual}>Todas las provincias</option>
+      <option value={url('/')} selected={!provinciaActual}>Todas las provincias</option>
       {provincias.map((p) => (
-        <option value={`/provincias/${slugProvincia(p)}/`} selected={p === provinciaActual}>{p}</option>
+        <option value={url(`/provincias/${slugProvincia(p)}/`)} selected={p === provinciaActual}>{p}</option>
       ))}
     </select>
   </div>

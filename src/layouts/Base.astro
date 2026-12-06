@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import '@fontsource-variable/fraunces/full.css';
 
 interface Props {
@@ -21,11 +22,11 @@ const fullTitle = title ? `${title} · ${SITE}` : SITE;
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
   </head>
   <body>
     <header class="site-header">
-      <a href="/" class="logo" aria-label="Mapa Espiritual Argentino, inicio">
+      <a href={url('/')} class="logo" aria-label="Mapa Espiritual Argentino, inicio">
         <svg class="sol" viewBox="0 0 64 64" aria-hidden="true">
           <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             {Array.from({ length: 16 }, (_, i) => {
@@ -46,6 +47,9 @@ const fullTitle = title ? `${title} · ${SITE}` : SITE;
     </main>
     <footer class="site-footer">
       Un directorio de comunidades que buscan la relación con lo sagrado.
+      <p>
+        Contacto: escribir a moderador de <a href="https://www.reddit.com/r/ArgentinaMistica/" rel="noopener">https://www.reddit.com/r/ArgentinaMistica/</a>
+      </p>
     </footer>
   </body>
 </html>
@@ -134,6 +138,8 @@ const fullTitle = title ? `${title} · ${SITE}` : SITE;
     padding: 2rem 1rem;
     border-top: 1px solid var(--border);
   }
+  .site-footer p { margin: 0.5rem 0 0; }
+  .site-footer a { color: var(--accent); }
   .tag {
     display: inline-block;
     padding: 0.15rem 0.65rem;

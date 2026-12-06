@@ -4,10 +4,38 @@
       <stop offset="0" stop-color="#e4ece3"/>
       <stop offset="1" stop-color="#f5eedb"/>
     </linearGradient>
+    <radialGradient id="brillo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbf3dc"/>
+      <stop offset="1" stop-color="#fbf3dc" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="800" height="450" fill="url(#cielo)"/>
-  <!-- ensō -->
-  <circle cx="400" cy="190" r="120" fill="none" stroke="#b9cbbf" stroke-width="14" stroke-linecap="round" stroke-dasharray="680 80" transform="rotate(-60 400 190)"/>
+  <circle cx="400" cy="175" r="170" fill="url(#brillo)"/>
+  <!-- rueda del dharma (dharmachakra, 8 rayos) -->
+  <g transform="translate(400 175)" fill="#c9a24a" stroke="#c9a24a">
+    <g stroke-width="10" stroke-linecap="round">
+      <line x1="0" y1="-118" x2="0" y2="118"/>
+      <line x1="-118" y1="0" x2="118" y2="0"/>
+      <line x1="-83" y1="-83" x2="83" y2="83"/>
+      <line x1="-83" y1="83" x2="83" y2="-83"/>
+    </g>
+    <g stroke="none">
+      <circle cx="0" cy="-120" r="12"/><circle cx="0" cy="120" r="12"/>
+      <circle cx="-120" cy="0" r="12"/><circle cx="120" cy="0" r="12"/>
+      <circle cx="-85" cy="-85" r="12"/><circle cx="85" cy="85" r="12"/>
+      <circle cx="-85" cy="85" r="12"/><circle cx="85" cy="-85" r="12"/>
+    </g>
+    <circle r="92" fill="none" stroke-width="14"/>
+    <circle r="78" fill="none" stroke-width="3"/>
+    <g stroke-width="7" stroke-linecap="round">
+      <line x1="0" y1="-78" x2="0" y2="78"/>
+      <line x1="-78" y1="0" x2="78" y2="0"/>
+      <line x1="-55" y1="-55" x2="55" y2="55"/>
+      <line x1="-55" y1="55" x2="55" y2="-55"/>
+    </g>
+    <circle r="26" stroke="none"/>
+    <circle r="13" fill="#f5eedb" stroke="none"/>
+  </g>
   <!-- agua -->
   <rect y="330" width="800" height="120" fill="#c9d8cc"/>
   <path d="M250 360 h120 M430 360 h120 M300 390 h200" stroke="#e4ece3" stroke-width="4" stroke-linecap="round"/>

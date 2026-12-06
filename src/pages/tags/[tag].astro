@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GrupoCard from '../../components/GrupoCard.astro';
@@ -20,7 +21,7 @@ export async function getStaticPaths() {
 const { nombre, grupos } = Astro.props;
 ---
 <Base title={`Tag: ${nombre}`} description={`Grupos espirituales de Argentina relacionados con ${nombre}.`}>
-  <p><a href="/">← Todos los grupos</a></p>
+  <p><a href={url('/')}>← Todos los grupos</a></p>
   <h1>{nombre}</h1>
   <p class="muted">{grupos.length} {grupos.length === 1 ? 'grupo' : 'grupos'}</p>
   <ul class="grid">
