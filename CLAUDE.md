@@ -11,4 +11,4 @@
 - Cada grupo es un archivo Markdown en `src/content/grupos/`. El esquema del frontmatter está en `src/content.config.ts`.
 - Los grupos son reales, salen de una investigación web y el desarrollador aprobó cada uno. Solo se cargan datos con fuente (las fuentes van al final del cuerpo de cada `.md`); nunca inventar teléfonos, direcciones ni webs.
 - `provincia` acepta una de las 24 jurisdicciones de `src/lib/provincias.ts` o una lista de ellas. Las páginas `/provincias/...` se generan solas para las provincias que tienen grupos.
-- Comandos: `npm run dev`, `npm run build`.
+- Se usa Bun (no npm): `bun install`, `bun run dev`, `bun run build`. Se publica en GitHub Pages con el workflow de `.github/workflows/deploy.yml`.
