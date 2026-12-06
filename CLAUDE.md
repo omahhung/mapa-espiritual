@@ -1,9 +1,5 @@
 # CLAUDE.md
 
-## Preferencias del desarrollador
-
-- El desarrollador quiere mantenerse relajado mientras trabaja. Mantené un tono tranquilo, sin apuro ni presión; explicá las cosas con calma y evitá generar ansiedad (por ejemplo, no exagerar la urgencia de errores o problemas).
-
 ## Proyecto
 
 **Mapa Espiritual Argentino**: un directorio estático hecho con Astro de grupos espirituales de Argentina (los que tratan la relación del ser humano con la Realidad, Dios o un poder superior), con búsqueda y filtro por tags.
